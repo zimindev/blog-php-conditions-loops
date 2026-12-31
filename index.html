@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PHP Conditions and Loops: if, match, foreach | Demo</title>
+  <link rel="icon" href="data:,">
+  <link rel="canonical" href="https://blog.zimin.dev/php-conditions-and-loops-match-foreach/">
+  <style>
+    /* demo page: background, font and form controls */
+    :root { color-scheme: dark; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; padding: 24px; font: 1rem/1.5 system-ui, sans-serif; color: #e6edf3; background: #0d1117; }
+    a { color: #79c0ff; }
+    code { padding: 2px 6px; background: #21262d; border-radius: 5px; }
+    button { padding: 11px 20px; font: inherit; color: #fff; background: #1f6feb; border: 0; border-radius: 10px; cursor: pointer; }
+    input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]), select, textarea { padding: 10px 12px; font: inherit; border: 2px solid #484f58; border-radius: 10px; }
+  </style>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<label for="code">Change the code and press Run (or Ctrl+Enter)</label>
+<textarea id="code" rows="16" spellcheck="false" autocapitalize="off">&lt;?php
+$cart = [
+    ['name' =&gt; 'Coffee', 'price' =&gt; 120, 'count' =&gt; 2],
+    ['name' =&gt; 'Tea', 'price' =&gt; 80, 'count' =&gt; 0],
+    ['name' =&gt; 'Cocoa', 'price' =&gt; 95, 'count' =&gt; 3],
+];
+
+$total = 0;
+foreach ($cart as $i =&gt; $item) {
+    if ($item['count'] === 0) {
+        continue; // skip
+    }
+    $sum = $item['price'] * $item['count'];
+    $total += $sum;
+    echo $i + 1, ". {$item['name']}: $sum\n";
+}
+
+$discount = match (true) {
+    $total &gt;= 1000 =&gt; 15,
+    $total &gt;= 500 =&gt; 10,
+    default =&gt; 0,
+};
+echo "Total: $total, discount: $discount%\n";</textarea>
+<button type="button" id="run">▶ Run</button>
+<span id="status" role="status">A saved result. Run downloads PHP (3–5 MB)</span>
+<pre id="output" tabindex="0">
+1. Coffee: 240
+3. Cocoa: 285
+Total: 525, discount: 10%
+</pre>
+  <script src="script.js"></script>
+</body>
+</html>
